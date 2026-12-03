@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Vite proxies `/api` requests to the FastAPI backend on port 8000. Use `uv run uvicorn finance_analysis.route.main:app --reload` from the repository root to serve both live stock data and news.
+Vite proxies `/api` requests to the FastAPI backend on port 8000. Use `uv run uvicorn backend.route.api:app --reload` from the repository root to serve both live stock data and news.
 
 ## Source layout
 
@@ -34,12 +34,12 @@ npm run lint
 
 ## News integration
 
-The news section requests `GET /api/news?symbol=WTC.AX&count=10` and supports article analysis and an overall AI summary. The response follows the [news API contract](docs/news-api.md) and [response JSON Schema](docs/news-response.schema.json).
+The news section requests `GET /v1/api/news?symbol=WTC.AX&count=10` and supports article analysis and an overall AI summary. The response follows the [news API contract](docs/news-api.md) and [response JSON Schema](docs/news-response.schema.json).
 
 It uses the existing news field names and accepts complete `NewsContent` objects with an added nullable `analysis` field. News loads independently of quotes. Missing endpoints display an unavailable state.
 
 ## Stock integration
 
-The page requests `GET /api/stock?symbol=WTC.AX`. It consumes the backend's `StockSnapshot` fields and treats missing or non-finite metric values as unavailable. Prices are sorted by trading date before rendering.
+The page requests `GET /v1/api/stock?symbol=WTC.AX`. It consumes the backend's `StockSnapshot` fields and treats missing or non-finite metric values as unavailable. Prices are sorted by trading date before rendering.
 
 Stock responses marked `X-Data-Source: mock` display an error so the page consistently uses live quotes. FastAPI `detail` and the stock app's `error` messages are supported.

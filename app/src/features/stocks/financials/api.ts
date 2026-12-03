@@ -3,7 +3,7 @@ export type Period = { date: string; metrics: Map<string, number> }
 
 export async function fetchIncomeStatement(symbol: string, freq: Frequency, signal: AbortSignal): Promise<Period[]> {
   const query = new URLSearchParams({ symbol, freq })
-  const response = await fetch(`/api/income_stmt?${query}`, { signal })
+  const response = await fetch(`/v1/api/income-stmt?${query}`, { signal })
   if (!response.ok) throw new Error('The income statement could not be loaded.')
 
   const data: unknown = await response.json()

@@ -1,7 +1,7 @@
 import type { PricePoint, StockSnapshot, StockMatch } from './types'
 
 export const STOCK_SYMBOL = 'WTC.AX'
-export const STOCK_ENDPOINT = '/api/stock'
+export const STOCK_ENDPOINT = '/v1/api/stock'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -67,7 +67,7 @@ export async function fetchStock(symbol: string, signal: AbortSignal): Promise<S
 
 export async function searchStocks(input: string, signal: AbortSignal): Promise<StockMatch[]> {
   const query = new URLSearchParams({ input, limit: '8', type: 'quotes' })
-  const response = await fetch(`/api/search?${query}`, { signal })
+  const response = await fetch(`/v1/api/search?${query}`, { signal })
   if (!response.ok) throw new Error('Search is unavailable.')
   const data: unknown = await response.json()
   if (!Array.isArray(data)) throw new Error('Invalid search response.')

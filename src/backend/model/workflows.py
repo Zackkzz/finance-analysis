@@ -3,12 +3,13 @@
 import json
 import logging
 
-from finance_analysis.model.prompt import BUILD_NEWS_MESSAGES_PROMPT
-from finance_analysis.model.schemas import ModelResponse
-from finance_analysis.model.tool_handlers import read_articles
-from finance_analysis.model.tools import READ_ARTICLES_TOOL, READ_ARTICLES_TOOL_NAME
-from finance_analysis.service.news import NewsContent
 from ollama import AsyncClient, Message, RequestError, ResponseError
+
+from backend.model.prompt import BUILD_NEWS_MESSAGES_PROMPT
+from backend.model.schemas import ModelResponse
+from backend.model.tool_handlers import read_articles
+from backend.model.tools import READ_ARTICLES_TOOL, READ_ARTICLES_TOOL_NAME
+from backend.service.news import NewsContent
 
 HOST = "http://localhost:11434"
 

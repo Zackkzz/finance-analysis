@@ -1,8 +1,9 @@
 import logging
 
 import yfinance as yf
-from finance_analysis.service.schemas import NewsContent, NewsList
 from pydantic import ValidationError
+
+from backend.service.schemas import NewsContent, NewsList
 
 METRICS = ("id", "contentType", "title", "description", "summary", "pubDate")
 

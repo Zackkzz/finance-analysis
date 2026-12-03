@@ -2,8 +2,8 @@
 
 from collections.abc import Mapping, Sequence
 
-from finance_analysis.service.article_text import load_article_texts
-from finance_analysis.service.schemas import NewsContent
+from backend.service.article_text import load_article_texts
+from backend.service.schemas import NewsContent
 
 
 async def read_articles(
