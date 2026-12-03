@@ -135,8 +135,8 @@ async def get_income_stmt(symbol: str, freq: str = 'yearly') -> GetIncomeStmtRes
     return result
 
 @app.get("v1/api/history-data")
-async def get_history_data(symbol: str) -> StockSnapshot:
-    return 
+async def get_history_data(symbol: str):
+    pass
 # ------------------------------ Get Requests above ------------------------------ #
 
 # ------------------------------ Run time ------------------------------ #
