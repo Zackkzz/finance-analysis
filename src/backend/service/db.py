@@ -1,6 +1,7 @@
 import yfinance as yf
 
 from backend.db.pool import connection
+from backend.db.schemas import history
 
 CREATE_HISTORY_QUERY="""
     CREATE TABLE IF NOT EXISTS history (
@@ -20,6 +21,10 @@ INSERT_QUERY="""
         (date_time, open_price, high_price, low_price, close_price, volume, dividends, stock_splits)
     VALUES
         (:date_time, :open_price, :high_price, :low_price, :close_price, :volume, :dividends, :stock_splits);
+"""
+
+GET_QUERY="""
+    SELECT * FROM history;
 """
 
 DELETE_HISTORY_QUERY="""DELETE FROM history;"""
@@ -56,9 +61,17 @@ def insert_history(params):
     with connection() as con:
         con.executemany(INSERT_QUERY, params)
 
-def delete_history_table():
+def delete_history():
     with connection() as con:
         con.execute(DELETE_HISTORY_QUERY)
 
-if __name__ == "__main__":
-    add_history(symbol="WTC.AX")
+def get_history():
+    result = []
+    with connection() as con:
+        cursor = con.execute(GET_QUERY)
+        columns = [column[0] for column in cursor.description]
+        print(columns)
+        for raw in cursor:
+            row = dict(zip(columns, raw))
+            result.append(history.model_validate(row))
+    return result

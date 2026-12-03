@@ -8,7 +8,8 @@ from typing import SupportsFloat, SupportsIndex, cast
 
 import pandas as pd
 import yfinance as yf
-from finance_analysis.route.schemas import StockSnapshot
+
+from backend.route.schemas import StockSnapshot
 
 from ..schemas import PricePoint
 
@@ -36,7 +37,6 @@ def number(value: object) -> float | None:
     except (TypeError, ValueError):
         return None
     return result if math.isfinite(result) else None
-
 
 """ stocks service """
 

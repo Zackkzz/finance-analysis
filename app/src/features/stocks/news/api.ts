@@ -1,6 +1,6 @@
 import type { NewsArticle, StockNewsResponse } from './types'
 
-export const NEWS_ENDPOINT = '/api/news'
+export const NEWS_ENDPOINT = '/v1/api/news'
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null

@@ -1,9 +1,10 @@
-from finance_analysis.service.schemas import (
+from pydantic import BaseModel
+
+from backend.service.schemas import (
     GetIncomeStmtResult,
     NewsContent,
     PricePoint,
 )
-from pydantic import BaseModel
 
 
 class StockNewsResponse(BaseModel):
