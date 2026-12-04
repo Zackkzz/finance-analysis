@@ -1,11 +1,14 @@
 import sqlite3
 from collections.abc import Callable
 from contextlib import AbstractContextManager
+from pydantic import BaseModel
+from typing import TypeVar
 
 import yfinance as yf
 
 from backend.db.pool import connection
 from backend.db.schemas import history
+from backend.route.schemas import StockSnapshot
 
 CREATE_HISTORY_QUERY="""
     CREATE TABLE IF NOT EXISTS history (
@@ -61,6 +64,10 @@ GET_STOCKSNAPSHOT_QUERY="""
     SELECT * FROM stocksnapshot;
 """
 
+DELETE_STOCKSNAPSHOT_QUERY="""
+
+"""
+
 ConnectionFactory = Callable[[], AbstractContextManager[sqlite3.Connection]]
 
 def add_history(symbol: str):
@@ -100,19 +107,10 @@ class HistoryRepository:
             con.executemany(INSERT_HISTORY_QUERY, params)
 
     def get(self):
-        result = []
-        with connection() as con:
-            cursor = con.execute(GET_HISTORY_QUERY)
-            columns = [column[0] for column in cursor.description]
-            print(columns)
-            for raw in cursor:
-                row = dict(zip(columns, raw))
-                result.append(history.model_validate(row))
-        return result
+        return _fetch_models(GET_HISTORY_QUERY, history, self._connect)
 
-    def delete_all(self) -> None:
-        with self._connect() as con:
-            con.execute(DELETE_HISTORY_QUERY)
+    def delete(self) -> None:
+        _delete_table(DELETE_HISTORY_QUERY, self._connect)
 
 class StockSnapshotRepository:
     def __init__(self, connect: ConnectionFactory = connection):
@@ -123,9 +121,10 @@ class StockSnapshotRepository:
             con.execute(INSERT_STOCKSNAPSHOT_QUERY)
 
     def get(self):
-        result = []
-        with self._connect() as con:
-            con.execute(GET_STOCKSNAPSHOT_QUERY)
+        return _fetch_models(GET_STOCKSNAPSHOT_QUERY, StockSnapshot, self._connect)
+
+    def delete(self):
+        _delete_table(DELETE_STOCKSNAPSHOT_QUERY, self._connect)
 
 class RepositoryFactory:
     def __init__(self, connect=connection):
@@ -136,3 +135,27 @@ class RepositoryFactory:
 
 def insert_stocksnapshot():
     with connection() as con:
+        pass
+
+T = TypeVar("T", bound=BaseModel)
+
+def _fetch_models(
+    query: str,
+    model_type: type[T],
+    connect: ConnectionFactory,
+) -> list[T]:
+    result: list[T] = []
+    with connect() as con:
+        cursor = con.execute(query)
+        columns = [column[0] for column in cursor.description]
+        for raw in cursor:
+            row = dict(zip(columns, raw))
+            result.append(model_type.model_validate(row))
+    return result
+
+def _delete_table(
+    delete_query: str,
+    connect: ConnectionFactory,
+) -> None:
+    with connect() as con:
+        con.execute(delete_query)
