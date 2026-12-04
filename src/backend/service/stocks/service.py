@@ -41,7 +41,8 @@ def number(value: object) -> float | None:
 """ stocks service """
 
 
-def fetch_stock(symbol: str) -> StockSnapshot:
+def fetch_stock_snapshot(symbol: str) -> StockSnapshot:
+    
     ticker = yf.Ticker(symbol)
     history = ticker.history(
         period="1y",
