@@ -10,7 +10,7 @@ import pandas as pd
 import yfinance as yf
 
 from backend.route.schemas import StockSnapshot
-
+from backend.service.db import StockSnapshotRepository
 from ..schemas import PricePoint
 
 CACHE_SECONDS = 300
@@ -28,7 +28,6 @@ logger = logging.getLogger(__name__)
 snapshot_lock = Lock()
 snapshots: dict[str, tuple[StockSnapshot, float]] = {}
 
-
 def number(value: object) -> float | None:
     try:
         result = float(
@@ -40,9 +39,12 @@ def number(value: object) -> float | None:
 
 """ stocks service """
 
-
 def fetch_stock_snapshot(symbol: str) -> StockSnapshot:
-    
+    ss_repo = StockSnapshotRepository()
+    snapshot = ss_repo.get(symbol)
+    if snapshot is not None:
+        return snapshot
+
     ticker = yf.Ticker(symbol)
     history = ticker.history(
         period="1y",
@@ -75,13 +77,14 @@ def fetch_stock_snapshot(symbol: str) -> StockSnapshot:
         info = {}
 
     currency = ticker.history_metadata.get("currency") or info.get("currency") or "AUD"
-    return StockSnapshot(
+    snapshot = StockSnapshot(
         currency=cast(str, currency),
         financialCurrency=cast(str | None, info.get("financialCurrency")),
         prices=prices,
         metrics={key: number(info.get(key)) for key in METRICS},
     )
-
+    ss_repo.insert(symbol, snapshot)
+    return snapshot
 
 def get_stock(symbol: str) -> StockSnapshot:
     """
@@ -90,7 +93,7 @@ def get_stock(symbol: str) -> StockSnapshot:
     with snapshot_lock:
         cached = snapshots.get(symbol)
         if cached is None or monotonic() >= cached[1]:
-            snapshot = fetch_stock(symbol)
+            snapshot = fetch_stock_snapshot(symbol)
             snapshots[symbol] = (snapshot, monotonic() + CACHE_SECONDS)
             return snapshot
         return cached[0]
