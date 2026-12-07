@@ -8,19 +8,19 @@ from pydantic import ValidationError
 
 from backend.model.schemas import ModelResponse
 from backend.model.workflows import require_news_analysis
-from backend.service.financials import fetch_income_stmt
-from backend.service.news import NewsContent, get_news
-from backend.service.schemas import GetIncomeStmtResult
-from backend.service.search import search
-from backend.service.stocks.service import get_stock
-from backend.service.db import create_table
-
-from .schemas import (
+from backend.schemas import (
     AnalyzedNewsContent,
+    GetIncomeStmtResult,
     NewsAnalysisResponse,
+    NewsContent,
     StockNewsResponse,
     StockSnapshot,
 )
+from backend.service.db import create_table
+from backend.service.financials import fetch_income_stmt
+from backend.service.news import get_news
+from backend.service.search import search
+from backend.service.stocks.main import get_stock
 
 PORT = 8000
 logger = logging.getLogger(__name__)

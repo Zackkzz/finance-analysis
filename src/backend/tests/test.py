@@ -1,6 +1,6 @@
 
 from backend.service.financials import fetch_income_stmt
-from backend.service.schemas import GetIncomeStmtResult
+from backend.schemas import GetIncomeStmtResult
 
 SYMBOL = "WTC.AX"
 

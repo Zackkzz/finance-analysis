@@ -7,8 +7,7 @@ from typing import TypeVar
 from pydantic import BaseModel
 
 from backend.db.pool import connection
-from backend.db.schemas import history
-from backend.route.schemas import StockSnapshot
+from backend.schemas import StockSnapshot, history
 
 CREATE_HISTORY_QUERY="""
     CREATE TABLE IF NOT EXISTS history (

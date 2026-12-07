@@ -3,7 +3,7 @@ from unittest.mock import Mock
 from fastapi.testclient import TestClient
 
 from backend.route import api as routes
-from backend.service.schemas import GetIncomeStmtResult
+from backend.schemas import GetIncomeStmtResult
 
 
 class TestGet:

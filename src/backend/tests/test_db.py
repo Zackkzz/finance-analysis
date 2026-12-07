@@ -1,12 +1,11 @@
 import sqlite3
 from contextlib import contextmanager
 
-from backend.route.schemas import StockSnapshot
 from backend.service.db import (
     StockSnapshotRepository,
     create_table,
 )
-from backend.service.schemas import PricePoint
+from backend.schemas import PricePoint, StockSnapshot
 
 
 def _connection_factory(database_path):

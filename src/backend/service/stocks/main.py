@@ -10,9 +10,8 @@ import pandas as pd
 import yfinance as yf
 from pydantic import BaseModel
 
-from backend.route.schemas import StockSnapshot
+from backend.schemas import PricePoint, StockSnapshot
 from backend.service.db import StockSnapshotRepository, HistoryRepository
-from ..schemas import PricePoint
 
 CACHE_SECONDS = 300
 METRICS = (
@@ -99,12 +98,17 @@ def get_stock(symbol: str) -> StockSnapshot:
             return snapshot
         return cached[0]
 
-def add_history(symbol: str):
+def add_history(symbol: str, period: str = "6mo", interval: str = "1d"):
     """ Call the API to retrieve history data and add to DB.
+
+        Args:
+            symbol: the symbol of the ticker.
+            period: the expected period, 6mo by default.
+            interval: 1d by default.
     """
 
     ticker = yf.Ticker(ticker=symbol)
-    data = ticker.history(period="60d", interval="1h")
+    data = ticker.history(period=period, interval=interval)
     df = data
     df = df.reset_index()
     df['Date'] = df["Datetime"].dt.tz_convert("UTC")
@@ -125,3 +129,7 @@ def add_history(symbol: str):
         record["date_time"] = record["date_time"].isoformat(timespec="seconds")
     history = HistoryRepository()
     history.insert(records)
+
+def get_history():
+    return HistoryRepository().get()
+    

@@ -3,7 +3,7 @@
 from collections.abc import Mapping, Sequence
 
 from backend.service.article_text import load_article_texts
-from backend.service.schemas import NewsContent
+from backend.schemas import NewsContent
 
 
 async def read_articles(

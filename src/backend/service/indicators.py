@@ -1,5 +1,19 @@
 import yfinance as yf
+import pandas_ta_classic as ta
+import pandas as pd
 
+from backend.service.stocks.main import get_history
+
+CUSTOM_STRATEGY_A = ta.Strategy(
+    name="custom_A",
+    description="SMA 20,50, RSI and MACD",
+    ta=[
+        {"kind": "sma", "length": 50},
+        {"kind": "sma", "length": 200},
+        {"kind": "rsi"},
+        {"kind": "macd", "fast": 8, "slow": 21},
+    ]
+)
 
 def macd(symbol: str):
     ticker = yf.Ticker(ticker=symbol)
@@ -16,3 +30,8 @@ def macd(symbol: str):
     # Calculate the 9-period EMA of MACD (Signal Line)
     data['Signal_Line'] = data['MACD'].ewm(span=9, adjust=False).mean()
 
+def get_custom_strategy_A():
+    history = get_history()
+    df = pd.DataFrame(history)
+    df['']
+    df.ta.strategy(CUSTOM_STRATEGY_A)
