@@ -2,10 +2,9 @@
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field, RootModel
 
 """Ticker model"""
-
 
 class Ticker(BaseModel):
     symbol: str
@@ -31,7 +30,6 @@ class LookupResult(BaseModel):
 
 """Stocks Models"""
 
-
 class PricePoint(BaseModel):
     date: str
     close: float
@@ -43,7 +41,6 @@ class ErrorResponse(BaseModel):
 
 
 """News Models"""
-
 
 class Url(BaseModel):
     url: str
@@ -218,3 +215,45 @@ class IncomeStatement(BaseModel):
 
 class GetIncomeStmtResult(RootModel[dict[datetime, IncomeStatement]]):
     """Income statement values keyed by report date."""
+
+""" DB schemas """
+class history(BaseModel):
+    symbol: str
+    open_price: float
+    high_price: float
+    low_price: float
+    close_price: float
+    volume: int
+    dividends: float
+    stock_splits: float
+    date_time: datetime
+
+class history_list(RootModel[list[history]]):
+    pass
+
+""" API schemas """
+class StockNewsResponse(BaseModel):
+    symbol: str
+    articles: list[NewsContent]
+
+
+class AnalyzedNewsContent(NewsContent):
+    analysis: str | None = None
+
+
+class NewsAnalysisResponse(BaseModel):
+    articles: list[AnalyzedNewsContent]
+    summary: str | None = None
+    summaryArticleCount: int = 0
+
+
+class StockSnapshot(BaseModel):
+    currency: str
+    financialCurrency: str | None = Field(
+        validation_alias=AliasChoices("financialCurrency", "financial_currency")
+    )
+    prices: list[PricePoint]
+    metrics: dict[str, float | None]
+
+class IncomeStmtSnapShot(GetIncomeStmtResult):
+    """Income statement snapshot keyed by report date."""

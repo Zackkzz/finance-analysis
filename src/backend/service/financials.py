@@ -4,12 +4,12 @@ from math import isfinite
 import yfinance as yf
 from pydantic import ValidationError
 
-from .schemas import GetIncomeStmtResult
+from ..schemas import GetIncomeStmtResult
 
 logger = logging.getLogger(__name__)
 
 def fetch_income_stmt(symbol: str, freq: str = 'yearly') -> GetIncomeStmtResult:
-    """Get the response from yfinance.Ticker.get_income_stmt()
+    """Get the response from `yfinance.Ticker.get_income_stmt()`
     Args:
         symbol: the symbol of the ticker.
 

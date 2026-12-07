@@ -9,7 +9,7 @@ from html.parser import HTMLParser
 from http.client import HTTPException, HTTPSConnection
 from urllib.parse import urljoin, urlsplit
 
-from backend.service.schemas import NewsContent
+from backend.schemas import NewsContent
 
 MAX_PAGE_BYTES = 2_000_000
 MIN_ARTICLE_CHARS = 200

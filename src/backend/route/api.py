@@ -8,19 +8,19 @@ from pydantic import ValidationError
 
 from backend.model.schemas import ModelResponse
 from backend.model.workflows import require_news_analysis
-from backend.service.financials import fetch_income_stmt
-from backend.service.news import NewsContent, get_news
-from backend.service.schemas import GetIncomeStmtResult
-from backend.service.search import search
-from backend.service.stocks.service import get_stock
-from backend.service.db import create_table
-
-from .schemas import (
+from backend.schemas import (
     AnalyzedNewsContent,
+    GetIncomeStmtResult,
     NewsAnalysisResponse,
+    NewsContent,
     StockNewsResponse,
     StockSnapshot,
 )
+from backend.service.db import create_table
+from backend.service.financials import fetch_income_stmt
+from backend.service.news import get_news
+from backend.service.search import search
+from backend.service.stocks.main import get_stock
 
 PORT = 8000
 logger = logging.getLogger(__name__)
@@ -93,7 +93,7 @@ async def health_check():
     return {"status": "alive"}
 
 
-@app.get("v1/api/search")
+@app.get("/v1/api/search")
 def get_search(input: str, limit: int = 10, type: str | None = None):
     try:
         return search(input, limit, type)
@@ -103,13 +103,13 @@ def get_search(input: str, limit: int = 10, type: str | None = None):
         ) from err
 
 
-@app.get("v1/api/stock", response_model=StockSnapshot)
+@app.get("/v1/api/stock", response_model=StockSnapshot)
 def read_stocks(response: Response, symbol: str = "WTC.AX") -> StockSnapshot:
     """Return Yahoo Finance prices and metrics for the requested stock."""
     return get_stock(symbol)
 
 
-@app.get("v1/api/news")
+@app.get("/v1/api/news")
 async def read_news(symbol: str, count: int = 10):
     try:
         news_content = get_news(symbol, count)
@@ -133,7 +133,7 @@ async def read_news(symbol: str, count: int = 10):
         articles=articles,
     )
 
-@app.get("v1/api/income-stmt")
+@app.get("/v1/api/income-stmt")
 async def get_income_stmt(symbol: str, freq: str = 'yearly') -> GetIncomeStmtResult:
     try:
         result = fetch_income_stmt(symbol, freq=freq)
@@ -144,7 +144,7 @@ async def get_income_stmt(symbol: str, freq: str = 'yearly') -> GetIncomeStmtRes
         ) from err
     return result
 
-@app.get("v1/api/history-data")
+@app.get("/v1/api/history-data")
 async def get_history_data(symbol: str):
     pass
 # ------------------------------ Get Requests above ------------------------------ #
