@@ -11,6 +11,7 @@ from backend.service.news import NewsContent, get_news
 from backend.service.schemas import GetIncomeStmtResult
 from backend.service.search import search
 from backend.service.stocks.service import get_stock
+from backend.service.db import create_table
 
 from .schemas import (
     AnalyzedNewsContent,
@@ -22,6 +23,9 @@ from .schemas import (
 PORT = 8000
 logger = logging.getLogger(__name__)
 
+# Create database table
+create_table()
+# Create runtime process
 app = FastAPI()
 
 

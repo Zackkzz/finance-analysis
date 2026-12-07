@@ -6,8 +6,6 @@ from typing import TypeVar
 
 from pydantic import BaseModel
 
-import yfinance as yf
-
 from backend.db.pool import connection
 from backend.db.schemas import history
 from backend.route.schemas import StockSnapshot
@@ -69,30 +67,6 @@ GET_STOCKSNAPSHOT_QUERY = """
 DELETE_STOCKSNAPSHOT_QUERY = "DELETE FROM stocksnapshot WHERE symbol = :symbol;"
 
 ConnectionFactory = Callable[[], AbstractContextManager[sqlite3.Connection]]
-
-def add_history(symbol: str):
-    ticker = yf.Ticker(ticker=symbol)
-    data = ticker.history(period="60d", interval="1h")
-    df = data
-    df = df.reset_index()
-    df['Date'] = df["Datetime"].dt.tz_convert("UTC")
-    df = df.rename(columns={
-        "Open": "open_price",
-        "High": "high_price",
-        "Low": "low_price",
-        "Close": "close_price",
-        "Volume": "volume",
-        "Dividends": "dividends",
-        "Stock Splits": "stock_splits",
-        "Date": "date_time"
-    })
-    df = df.drop(columns="Datetime")
-    records = df.to_dict(orient="records")
-
-    for record in records:
-        record["date_time"] = record["date_time"].isoformat(timespec="seconds")
-    history = HistoryRepository()
-    history.insert(records)
 
 def create_table(connect: ConnectionFactory = connection) -> None:
     with connect() as con:
@@ -180,13 +154,14 @@ def _fetch_models(
 
 
 def _decode_stock_snapshot_row(row: dict[str, object]) -> dict[str, object]:
+    """Turn prices and metrics columns to json object
+    """
     for column in ("prices", "metrics"):
         value = row[column]
         if not isinstance(value, str):
             raise TypeError(f"Expected JSON text in the {column!r} column")
         row[column] = json.loads(value)
     return row
-
 
 def _delete_table(
     delete_query: str,
