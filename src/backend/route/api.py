@@ -1,4 +1,6 @@
 import logging
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Response
@@ -23,10 +25,14 @@ from .schemas import (
 PORT = 8000
 logger = logging.getLogger(__name__)
 
-# Create database table
-create_table()
+# Create FastAPI lifespan
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
+    create_table()
+    yield
+
 # Create runtime process
-app = FastAPI()
+app = FastAPI(lifespan=lifespan)
 
 
 # ------------------------------ Post Requests ------------------------------ #
