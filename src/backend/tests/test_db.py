@@ -46,3 +46,4 @@ def test_stock_snapshot_repository_round_trips_per_symbol_and_deletes_one(tmp_pa
     repository.delete("WTC.AX")
     assert repository.get("WTC.AX") is None
     assert repository.get("AAPL") == snapshot.model_copy(update={"currency": "USD"})
+
