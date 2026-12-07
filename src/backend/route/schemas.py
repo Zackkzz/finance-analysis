@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import AliasChoices, BaseModel, Field
 
 from backend.service.schemas import (
     GetIncomeStmtResult,
@@ -24,7 +24,9 @@ class NewsAnalysisResponse(BaseModel):
 
 class StockSnapshot(BaseModel):
     currency: str
-    financialCurrency: str | None
+    financialCurrency: str | None = Field(
+        validation_alias=AliasChoices("financialCurrency", "financial_currency")
+    )
     prices: list[PricePoint]
     metrics: dict[str, float | None]
 

@@ -1,4 +1,6 @@
 import logging
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, Response
@@ -11,6 +13,7 @@ from backend.service.news import NewsContent, get_news
 from backend.service.schemas import GetIncomeStmtResult
 from backend.service.search import search
 from backend.service.stocks.service import get_stock
+from backend.service.db import create_table
 
 from .schemas import (
     AnalyzedNewsContent,
@@ -22,7 +25,14 @@ from .schemas import (
 PORT = 8000
 logger = logging.getLogger(__name__)
 
-app = FastAPI()
+# Create FastAPI lifespan
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
+    create_table()
+    yield
+
+# Create runtime process
+app = FastAPI(lifespan=lifespan)
 
 
 # ------------------------------ Post Requests ------------------------------ #
