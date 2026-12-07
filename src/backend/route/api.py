@@ -93,7 +93,7 @@ async def health_check():
     return {"status": "alive"}
 
 
-@app.get("v1/api/search")
+@app.get("/v1/api/search")
 def get_search(input: str, limit: int = 10, type: str | None = None):
     try:
         return search(input, limit, type)
@@ -103,13 +103,13 @@ def get_search(input: str, limit: int = 10, type: str | None = None):
         ) from err
 
 
-@app.get("v1/api/stock", response_model=StockSnapshot)
+@app.get("/v1/api/stock", response_model=StockSnapshot)
 def read_stocks(response: Response, symbol: str = "WTC.AX") -> StockSnapshot:
     """Return Yahoo Finance prices and metrics for the requested stock."""
     return get_stock(symbol)
 
 
-@app.get("v1/api/news")
+@app.get("/v1/api/news")
 async def read_news(symbol: str, count: int = 10):
     try:
         news_content = get_news(symbol, count)
@@ -133,7 +133,7 @@ async def read_news(symbol: str, count: int = 10):
         articles=articles,
     )
 
-@app.get("v1/api/income-stmt")
+@app.get("/v1/api/income-stmt")
 async def get_income_stmt(symbol: str, freq: str = 'yearly') -> GetIncomeStmtResult:
     try:
         result = fetch_income_stmt(symbol, freq=freq)
@@ -144,7 +144,7 @@ async def get_income_stmt(symbol: str, freq: str = 'yearly') -> GetIncomeStmtRes
         ) from err
     return result
 
-@app.get("v1/api/history-data")
+@app.get("/v1/api/history-data")
 async def get_history_data(symbol: str):
     pass
 # ------------------------------ Get Requests above ------------------------------ #

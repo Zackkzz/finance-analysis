@@ -218,6 +218,7 @@ class GetIncomeStmtResult(RootModel[dict[datetime, IncomeStatement]]):
 
 """ DB schemas """
 class history(BaseModel):
+    symbol: str
     open_price: float
     high_price: float
     low_price: float

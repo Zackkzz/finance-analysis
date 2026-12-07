@@ -14,7 +14,7 @@ class TestGet:
 
         with TestClient(routes.app) as client:
             response = client.get(
-                "/api/search",
+                "/v1/api/search",
                 params={"input": "Apple", "limit": 8, "type": "quotes"},
             )
 
@@ -26,7 +26,7 @@ class TestGet:
     def test_search_returns_apple_ticker(self):
         with TestClient(routes.app) as client:
             response = client.get(
-                "/api/search",
+                "/v1/api/search",
                 params={"input": "AAPL", "limit": 8, "type": "quotes"},
             )
 
@@ -38,7 +38,7 @@ class TestGet:
     def test_get_income_stmt(self):
         with TestClient(routes.app) as client:
             response = client.get(
-                url='/api/income_stmt',
+                url='/v1/api/income-stmt',
                 params={"symbol": "WTC.AX", "freq": "yearly"}
             )
         result = response.json()

@@ -11,6 +11,7 @@ from backend.schemas import StockSnapshot, history
 
 CREATE_HISTORY_QUERY="""
     CREATE TABLE IF NOT EXISTS history (
+        symbol TEXT NOT NULL,
         date_time DATETIME not NULL,
         open_price FLOAT,
         high_price FLOAT,
@@ -24,9 +25,9 @@ CREATE_HISTORY_QUERY="""
 
 INSERT_HISTORY_QUERY="""
     INSERT INTO history
-        (date_time, open_price, high_price, low_price, close_price, volume, dividends, stock_splits)
+        (symbol, date_time, open_price, high_price, low_price, close_price, volume, dividends, stock_splits)
     VALUES
-        (:date_time, :open_price, :high_price, :low_price, :close_price, :volume, :dividends, :stock_splits);
+        (:symbol, :date_time, :open_price, :high_price, :low_price, :close_price, :volume, :dividends, :stock_splits);
 """
 
 GET_HISTORY_QUERY="""

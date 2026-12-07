@@ -33,5 +33,8 @@ def macd(symbol: str):
 def get_custom_strategy_A():
     history = get_history()
     df = pd.DataFrame(history)
-    df['']
+    df.rename(columns={"open_price": "Open", "high_price": "High", "low_price": "Low", "close_price": "Close", "volume": "Volume"})
     df.ta.strategy(CUSTOM_STRATEGY_A)
+    df.drop(columns=['Close', 'High', 'Low', 'Open', 'Volume'])
+    records = df.to_dict(orient="records")
+    return records
