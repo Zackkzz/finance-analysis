@@ -8,11 +8,13 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "backtesting>=0.6.6",
     "fastapi>=0.162.4",
     "ollama>=0.6.3",
     "pandas>=3.1.1",
     "pandas-ta-classic>=0.9.0",
     "pydantic>=2.14.3",
+    "ta-lib>=0.8.4",
     "uvicorn>=0.54.0",
     "yfinance>=1.8.0",
 ]
