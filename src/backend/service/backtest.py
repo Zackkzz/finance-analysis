@@ -76,3 +76,4 @@ def run_strategy(symbol: str, period: str = '1y', interval: str = '1d', commissi
     history = ticker.history(period=period, interval=interval)
     bt = Backtest(history, test_strategy, commission=commission)
     stats = bt.run()
+    return stats
