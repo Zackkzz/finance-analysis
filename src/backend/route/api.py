@@ -21,6 +21,7 @@ from backend.service.financials import fetch_income_stmt
 from backend.service.news import get_news
 from backend.service.search import search
 from backend.service.stocks.main import get_stock
+from backend.service.backtest import run_strategy
 
 PORT = 8000
 logger = logging.getLogger(__name__)
@@ -147,6 +148,11 @@ async def get_income_stmt(symbol: str, freq: str = 'yearly') -> GetIncomeStmtRes
 @app.get("/v1/api/history-data")
 async def get_history_data(symbol: str):
     pass
+
+@app.get("/v1/api/backtest")
+async def get_backtest(symbol: str, period: str = '1y', interval: str = '1d', commission: float = .002):
+    stats = run_strategy(symbol, period, interval, commission)
+    return Response(content=stats.to_json(), media_type="application/json")
 # ------------------------------ Get Requests above ------------------------------ #
 
 # ------------------------------ Run time ------------------------------ #
